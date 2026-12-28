@@ -1,5 +1,6 @@
 use gpui::{App, Global, Rgba, rgb};
 
+#[allow(dead_code)]
 #[derive(Clone, Copy, Debug)]
 pub struct Theme {
     pub paper: Rgba,

@@ -5,11 +5,11 @@ use crate::{fonts, theme};
 pub struct Root;
 
 impl Render for Root {
-    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+    fn render(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = theme::current(cx);
 
         #[cfg(not(target_family = "wasm"))]
-        let title_bar = Some(crate::title_bar::render(window, cx));
+        let title_bar = Some(crate::title_bar::render(_window, cx));
         #[cfg(target_family = "wasm")]
         let title_bar: Option<gpui::AnyElement> = None;
 
