@@ -4,7 +4,10 @@ set -eu
 exe=$1
 shift
 
-if [ "${CARGO_BIN_NAME:-}" != "another-reader-gpui" ]; then
+# runner 不只启动应用：cargo test 等也会经由它执行别的可执行文件（测试二进制、
+# workspace 里其它包的程序）。只把自己的主程序装包，其余原样执行。
+# 不能用 CARGO_BIN_NAME 判断：cargo 调用 runner 时不传这个变量。
+if [ "$(basename "$exe")" != "another-reader-gpui" ]; then
     exec "$exe" "$@"
 fi
 
