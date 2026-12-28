@@ -1,0 +1,8 @@
+[package]
+name = "shader-precompile"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "用系统自带的 d3dcompiler_47.dll 预编译 gpui_renderer_d3d11 的 HLSL 着色器（替代 Windows SDK 的 fxc.exe）"
+
+[dependencies]

@@ -1,0 +1,32 @@
+# Web（wasm32-unknown-unknown）：gpui 的 Web 后端要用原子操作、共享内存和线程局部存储，
+[target.wasm32-unknown-unknown]
+rustflags = [
+    "-C",
+    "target-feature=+atomics,+bulk-memory,+mutable-globals",
+    "-C",
+    "link-arg=--shared-memory",
+    "-C",
+    "link-arg=--max-memory=1073741824",
+    "-C",
+    "link-arg=--import-memory",
+    "-C",
+    "link-arg=--export=__wasm_init_tls",
+    "-C",
+    "link-arg=--export=__tls_size",
+    "-C",
+    "link-arg=--export=__tls_align",
+    "-C",
+    "link-arg=--export=__tls_base",
+]
+
+# 上面的 +atomics 需要 std 支持线程局部存储，而 wasm 的 std 必须从源码编译（build-std），
+# 所以要用 nightly（见 rust-toolchain.toml）。注意 build-std 对桌面构建同样生效：
+# 每次 nightly 更新后的首次桌面构建，会先从源码编一遍 std，之后有缓存。
+[unstable]
+build-std = ["std", "panic_abort"]
+
+# gpui 的 D3D11 渲染后端在 Windows 上构建时，默认调用 Windows SDK 的 fxc.exe 编译着色器。
+# 本机没有 Windows SDK，所以改用预编译好的 .cso，放在 vendor/gpui-shaders-0.3.0/，
+# 由 tools/shader-precompile 生成。
+[env]
+GPUI_SHADERS_DIR = { value = "vendor/gpui-shaders-0.3.0", relative = true }

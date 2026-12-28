@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=0"
+    />
+    <title>又一个阅读器</title>
+    <!-- 由 trunk 替换成 wasm 和它的加载脚本；data-wasm-opt="0" 表示跳过 wasm-opt 优化 -->
+    <link data-trunk rel="rust" data-bindgen-target="web" data-wasm-opt="0" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; overflow: hidden; }
+      /* wasm 加载完成前先铺上纸面色，避免闪一下白屏 */
+      body { background: #fdf3e5; }
+      /* gpui 会把 canvas 插到 body 里，这里让它铺满整个页面 */
+      canvas {
+        display: block; width: 100%; height: 100%;
+        touch-action: none; outline: none;
+        -webkit-user-select: none; user-select: none;
+      }
+    </style>
+  </head>
+  <body></body>
+</html>

@@ -1,0 +1,6 @@
+[toolchain]
+# Web 端要把 std 从源码编译（build-std，见 .cargo/config.toml），需要 nightly 和 rust-src；
+# 桌面端也统一走 nightly。这是浮动 channel：rustup update 之后 std 会重编一次，之后有缓存。
+channel = "nightly"
+components = ["rust-src", "rustfmt", "clippy"]
+targets = ["wasm32-unknown-unknown"]

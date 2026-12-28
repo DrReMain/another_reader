@@ -1,0 +1,14 @@
+[build]
+filehash = false
+
+[watch]
+watch = ["src", "index.html", "Cargo.toml"]
+
+[serve]
+addresses = ["127.0.0.1"]
+port = 8080
+open = false
+
+# 这两个响应头让页面进入"跨源隔离"，浏览器才允许页面用 SharedArrayBuffer，gpui 才能开多线程。
+# 缺了也能跑，只是回退成单线程；解压后用 file:// 直接打开时就是单线程。
+headers = { "Cross-Origin-Embedder-Policy" = "require-corp", "Cross-Origin-Opener-Policy" = "same-origin" }
