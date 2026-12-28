@@ -30,3 +30,13 @@ build-std = ["std", "panic_abort"]
 # 由 tools/shader-precompile 生成。
 [env]
 GPUI_SHADERS_DIR = { value = "vendor/gpui-shaders-0.3.0", relative = true }
+
+# macOS：cargo run 不直接运行 target/debug 下的可执行文件，而是先交给这个脚本。
+# 脚本把它装进 target/mac-app/ 下的一个 .app 包（Info.plist、图标）再启动。
+# 不装包的话，程序坞里最小化缩略图角上的应用图标和菜单栏里的应用名都不对；
+# 路径相对于执行 cargo run 时所在的目录。
+[target.aarch64-apple-darwin]
+runner = "./tools/mac-run.sh"
+
+[target.x86_64-apple-darwin]
+runner = "./tools/mac-run.sh"
