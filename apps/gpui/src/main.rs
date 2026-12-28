@@ -2,10 +2,14 @@
 #![cfg_attr(target_family = "wasm", no_main)]
 
 mod app;
+#[cfg(target_os = "macos")]
+mod app_icon;
 mod assets;
 mod fonts;
 #[cfg(all(debug_assertions, not(target_family = "wasm")))]
 mod logging;
+#[cfg(target_os = "macos")]
+mod menus;
 mod theme;
 #[cfg(not(target_family = "wasm"))]
 mod title_bar;
@@ -25,6 +29,10 @@ fn run() {
             }
 
             theme::init(cx);
+            #[cfg(target_os = "macos")]
+            menus::init(cx);
+            #[cfg(target_os = "macos")]
+            app_icon::init();
             let options = window::options(cx);
             cx.open_window(options, |_, cx| cx.new(|_| app::Root))
                 .detach_and_log_err(cx);
