@@ -4,6 +4,8 @@
 mod app;
 mod assets;
 mod fonts;
+#[cfg(all(debug_assertions, not(target_family = "wasm")))]
+mod logging;
 mod theme;
 #[cfg(not(target_family = "wasm"))]
 mod title_bar;
@@ -32,6 +34,8 @@ fn run() {
 
 #[cfg(not(target_family = "wasm"))]
 fn main() {
+    #[cfg(debug_assertions)]
+    logging::init();
     run();
 }
 
