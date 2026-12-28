@@ -1,59 +1,33 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![cfg_attr(target_family = "wasm", no_main)]
 
-use std::borrow::Cow;
+mod app;
+mod assets;
+mod fonts;
+mod theme;
+#[cfg(not(target_family = "wasm"))]
+mod title_bar;
+mod window;
 
-use gpui::{
-    App, Bounds, Context, Render, TitlebarOptions, Window, WindowBounds, WindowOptions, div,
-    prelude::*, px, rgb, size,
-};
+use gpui::{App, prelude::*};
 use gpui_platform::application;
 
-const APP_TITLE: &str = "又一个阅读器";
-
-const FONT: &[u8] = include_bytes!("../../../assets/fonts/LXGWWenKaiLite-Regular.ttf");
-const FONT_FAMILY: &str = "霞鹜文楷 轻便版";
-
-struct HelloWorld;
-
-impl Render for HelloWorld {
-    fn render(&mut self, _window: &mut Window, _cx: &mut Context<Self>) -> impl IntoElement {
-        div()
-            .size_full()
-            .flex()
-            .items_center()
-            .justify_center()
-            .bg(rgb(0xFDF3E5))
-            .font_family(FONT_FAMILY)
-            .text_2xl()
-            .text_color(rgb(0x173740))
-            .child(reader_core::hello())
-    }
-}
-
 fn run() {
-    application().run(|cx: &mut App| {
-        if let Err(error) = cx.text_system().add_fonts(vec![Cow::Borrowed(FONT)]) {
-            log::error!("内置字体加载失败：{error:#}");
-            cx.quit();
-            return;
-        }
+    application()
+        .with_assets(assets::Assets)
+        .run(|cx: &mut App| {
+            if let Err(error) = fonts::register(cx) {
+                log::error!("内置字体加载失败：{error:#}");
+                cx.quit();
+                return;
+            }
 
-        let bounds = Bounds::centered(None, size(px(1280.), px(800.)), cx);
-        cx.open_window(
-            WindowOptions {
-                window_bounds: Some(WindowBounds::Windowed(bounds)),
-                titlebar: Some(TitlebarOptions {
-                    title: Some(APP_TITLE.into()),
-                    ..Default::default()
-                }),
-                ..Default::default()
-            },
-            |_, cx| cx.new(|_| HelloWorld),
-        )
-        .detach_and_log_err(cx);
-        cx.activate(true);
-    });
+            theme::init(cx);
+            let options = window::options(cx);
+            cx.open_window(options, |_, cx| cx.new(|_| app::Root))
+                .detach_and_log_err(cx);
+            cx.activate(true);
+        });
 }
 
 #[cfg(not(target_family = "wasm"))]

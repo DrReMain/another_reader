@@ -9,7 +9,7 @@ publish = false
 
 [dependencies]
 gpui = "0.3.0"
-gpui_platform = "0.3.0"
+gpui_platform = { version = "0.3.0", features = ["font-kit", "runtime_shaders"] }
 log = "0.4"
 
 reader-core = { path = "../../core/crates/reader-core" }

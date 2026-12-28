@@ -2,11 +2,11 @@
 filehash = false
 
 [watch]
-watch = ["src", "index.html", "Cargo.toml"]
+watch = ["src", "assets", "index.html", "Cargo.toml"]
 
 [serve]
 addresses = ["127.0.0.1"]
-port = 8080
+port = 8888
 open = false
 
 # 这两个响应头让页面进入"跨源隔离"，浏览器才允许页面用 SharedArrayBuffer，gpui 才能开多线程。
